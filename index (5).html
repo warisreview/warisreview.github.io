@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c4b5f6">
+<title>วริศ review · Comp card</title>
+<meta name="description" content="ดูผลงานและยอดฟอลล่าสุด สนใจร่วมงานทักไลน์ได้เลยค่ะ">
+<meta property="og:title" content="วริศ review · Comp card">
+<meta property="og:description" content="ดูผลงานและยอดฟอลล่าสุด สนใจร่วมงานทักไลน์ได้เลยค่ะ">
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://waris-brickart.github.io/comp-card/">
+<meta property="og:image" content="https://waris-brickart.github.io/comp-card/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="gfont" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--th:'Kanit';--en:'Kanit';--num:'Kanit';--soft:normal;--lav:#c4b5f6;--lime:#d4dd4f;--cream:#fbf5e9;--paper:#fffdf7;--ink:#2b1a10;--mute:#7a6a5c;--line:#e9e0cf}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 var(--th),system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a:active,button:active{transform:scale(.97)}
+h1,h2{margin:0;line-height:1.1}
+.j{font-family:var(--num),var(--th),sans-serif;font-weight:800;letter-spacing:-1.5px;line-height:.9}
+.f{font-family:var(--en),var(--th),sans-serif;font-weight:700;font-variation-settings:var(--soft);letter-spacing:-.3px}
+.wv{clip-path:polygon(0 18%,8% 0,20% 10%,33% 0,46% 10%,59% 0,72% 10%,85% 0,100% 15%,96% 50%,100% 85%,88% 100%,75% 90%,62% 100%,49% 90%,36% 100%,23% 90%,10% 100%,0 85%,4% 50%)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.page{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* แถบหัวหน้าย่อย */
+.bar{position:sticky;top:0;z-index:4;background:var(--lav);border-bottom:2px solid var(--ink);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:24px;flex:1}
+.bar .who{font-size:12px;font-weight:500}
+.back{min-height:38px;padding:0 12px;border-radius:999px;background:var(--cream);font-weight:700;font-size:13px;border:2px solid var(--ink)}
+.pad{padding:16px 18px}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);margin:0 0 8px}
+
+/* เมนูล่าง */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--en),var(--th),sans-serif;font-variation-settings:var(--soft);font-size:14px;font-weight:700;color:var(--mute)}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:800}
+.tabs a[aria-current=page]::after{content:"";width:20px;height:4px;border-radius:2px;background:var(--lime);margin-top:3px}
+.tabs a.hot{color:var(--ink)}
+.tabs a.hot span{background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800}
+.tabs a.hot::after{display:none}
+</style>
+</head>
+<body>
+<script type="application/json" id="cd"></script>
+<div class="app" id="app"></div>
+<nav class="tabs" aria-label="เมนู"><div class="in">
+  <a href="#home" data-t="home">Home</a>
+  <a href="#works" data-t="works">Works</a>
+  <a href="#channels" data-t="channels">Channels</a>
+  <a href="#contact" data-t="contact" class="hot"><span>Contact</span></a>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<style>
+/* หน้าแรก */
+.hero{background:var(--lav);padding:calc(22px + env(safe-area-inset-top)) 18px 22px;position:relative;overflow:hidden}
+.blob{position:absolute;right:-90px;top:-90px;width:250px;height:230px;border-radius:50%;background:var(--lime)}
+.hrow{position:relative;display:flex;gap:14px;align-items:flex-end}
+.arch{width:92px;height:116px;flex:none;border-radius:46px 46px 14px 14px;background:var(--cream);border:3px solid var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch b{font-family:var(--num),var(--th);font-weight:800;font-size:40px}
+.hrow small{display:block;font-size:12px;font-weight:500}
+.hrow h1{font-size:clamp(26px,7.6vw,34px)}
+.intro{position:relative;margin:12px 0 0;font-size:14px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tot{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:12px}
+.tot .j{font-size:clamp(62px,19vw,84px);color:var(--cream)}
+.tot span{font-size:13px;font-weight:700;padding-bottom:6px;line-height:1.3}
+.stk{position:relative;display:inline-block;background:var(--lime);padding:6px 14px;font-size:12px;font-weight:700;transform:rotate(-3deg);margin-top:12px}
+.stripes{height:10px;background:repeating-linear-gradient(90deg,var(--lav) 0 8px,var(--cream) 8px 16px)}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qs a{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:10px 12px;display:block}
+.qs b{display:block;font-family:var(--num),var(--th);font-weight:800;font-size:26px;letter-spacing:-1px;line-height:1}
+.qs small{font-size:12px;color:var(--mute)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
+.sh h2{font-size:18px;font-weight:800}
+.sh a{font-size:13px;font-weight:700;text-decoration:underline}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;padding-bottom:4px;scrollbar-width:none;margin:0 -18px;padding-left:18px;padding-right:18px}
+.strip::-webkit-scrollbar{display:none}
+.strip .wk{flex:none;width:42%;scroll-snap-align:start}
+.cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:18px;background:var(--ink);color:var(--lime);font-weight:800;font-size:16px;margin-top:16px}
+</style>
+
+<style>
+/* การ์ดผลงาน */
+.gf{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+.gf::-webkit-scrollbar{display:none}
+.gf button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;background:var(--paper);white-space:nowrap}
+.gf button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:480px){.gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wk{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c,var(--lav));border:2px solid var(--ink)}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk .ph{position:absolute;inset:0;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.wk .pf{position:absolute;left:7px;top:7px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;font-size:10px;font-weight:700;padding:0 7px}
+.wk .ov{position:absolute;left:0;right:0;bottom:0;padding:30px 9px 9px;background:linear-gradient(transparent,rgba(20,10,5,.82));color:#fff}
+.wk .ov b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.2}
+.wk .vw{font-family:var(--num),var(--th);font-weight:800;font-size:15px;color:var(--lime);letter-spacing:-.5px}
+.more{width:100%;min-height:48px;margin-top:12px;border-radius:16px;border:2px solid var(--ink);font-weight:700;background:var(--paper)}
+.empty{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:24px;text-align:center;color:var(--mute)}
+</style>
+
+<style>
+/* ช่อง */
+.chl{display:grid;gap:12px}
+.chc{display:block;background:var(--paper);border:2px solid var(--ink);border-radius:22px;overflow:hidden}
+.chc .hd{background:var(--c,var(--lav));padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid var(--ink)}
+.chc small{display:block;font-size:12px;font-weight:500}
+.chc h2{font-size:21px;font-weight:800}
+.chc .hd .j{font-size:34px;white-space:nowrap}
+.chc .mini{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 16px;font-size:13px}
+.chc .mini b{font-family:var(--num),var(--th);font-weight:800}
+.chc .go{display:flex;justify-content:space-between;padding:0 16px 14px;font-size:13px;font-weight:700}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1.5px solid var(--line);min-height:64px}
+.pl:first-child{border-top:0}
+.pl .n{display:block;font-weight:700}
+.pl .h{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .r{display:flex;align-items:center;gap:10px;flex:none}
+.pl .r .j{font-size:24px;letter-spacing:-1px}
+.pl .lk{font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px}
+.rate{font-weight:700;color:var(--ink)}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:22px;overflow:hidden}
+</style>
+
+<style>
+/* ติดต่อ */
+.ln{display:block;background:var(--ink);color:var(--cream);border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;right:-50px;bottom:-60px;width:170px;height:150px;border-radius:50%;background:var(--lime)}
+.ln>*{position:relative;z-index:1}
+.ln small{font-size:13px}
+.ln .j{display:block;font-size:30px;color:var(--lime);margin:6px 0 14px;letter-spacing:-.5px}
+.ln .b{display:inline-flex;min-height:50px;align-items:center;padding:0 22px;border-radius:16px;background:var(--lime);color:var(--ink);font-weight:800}
+.qr{margin-top:10px;background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:16px;text-align:center}
+.qr img{width:170px;height:170px;display:block;margin:0 auto 6px;image-rendering:pixelated}
+.qr small{font-size:13px;color:var(--mute)}
+.cp{width:100%;min-height:50px;border-radius:16px;border:2px solid var(--ink);font-weight:700;margin-top:10px;background:var(--paper)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:500;background:var(--paper)}
+.dev{display:inline-block;margin-top:10px;background:var(--ink);color:var(--cream);border-radius:12px;padding:6px 12px;font-size:13px}
+.dev b{color:var(--lime)}
+.rt{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1.5px solid var(--line);font-size:14px}
+.rt:first-child{border-top:0}
+.rt b{font-family:var(--num),var(--th);font-weight:800;font-size:18px;white-space:nowrap}
+.upd{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:9px 16px;border-radius:14px;font-size:14px;display:none;white-space:nowrap;z-index:9}
+</style>
+
+<script>
+{
+/* ===== ตั้งค่า: วางลิงก์ตัวส่งข้อมูล (Apps Script) ต่อท้ายไม่ต้องใส่อะไรเพิ่ม ===== */
+const DATA_URL=''; // ตัวอย่าง: 'https://script.google.com/macros/s/xxxx/exec'
+
+/* ข้อมูลตัวอย่าง ใช้เมื่อยังไม่ได้ใส่ DATA_URL */
+const SAMPLE={name:'วริศ review',photo:'',intro:'สวัสดีค่ะ สนใจร่วมงานค่ะ สามารถลงให้ 2 ช่องค่ะ',tags:['รีวิวร้าน street food','ออกบูธ','ร้านอาหาร'],device:'iPhone 17 Pro',lineId:'',lineUrl:'https://lin.ee/p3tNxmo',lineQr:'https://qr-official.line.me/gs/M_224wrbai_GW.png?oat_content=qr',updated:'',
+ works:[{title:'ร้านข้าวมันไก่เจ้าดัง รามคำแหง',platform:'TikTok',url:'https://www.tiktok.com/@waris_review',views:'120k',channel:'วริศ review',featured:true,img:''},{title:'ตลาดนัดกลางคืน ของกินเพียบ',platform:'TikTok',url:'https://www.tiktok.com/@waris_review',views:'48k',channel:'วริศ review',img:''},{title:'คาเฟ่เปิดใหม่ หน้ารามฯ',platform:'Facebook',url:'https://www.facebook.com/share/1J3zpt2VqE/',views:'30k',channel:'เช็กอิน รามคำแหง',img:''},{title:'ออกบูธงานอีเวนต์',platform:'Instagram',url:'https://www.instagram.com/waris_review',views:'12k',channel:'วริศ review',img:''},{title:'ร้านหมูกระทะ ราคานักศึกษา',platform:'TikTok',url:'https://www.tiktok.com/@check_in.ramkhamhaeng',views:'9.8k',channel:'เช็กอิน รามคำแหง',img:''}],
+ channels:[{name:'วริศ review',color:'#d4dd4f',platforms:[{p:'TikTok',h:'@waris_review',f:'17.1k',u:'https://www.tiktok.com/@waris_review'},{p:'Instagram',h:'@waris_review',f:'5k',u:'https://www.instagram.com/waris_review'},{p:'Facebook',h:'วริศ review',f:'5.3k',u:'https://www.facebook.com/share/18ygw8KPyj/'},{p:'Lemon8',h:'วริศ review',f:'1.1k',u:'https://s.lemon8-app.com/s/GgkeycvZNT'}]},
+ {name:'เช็กอิน รามคำแหง',color:'#c4b5f6',platforms:[{p:'Facebook',h:'เช็กอิน รามคำแหง',f:'8.4k',u:'https://www.facebook.com/share/1J3zpt2VqE/'},{p:'TikTok',h:'@check_in.ramkhamhaeng',f:'7.2k',u:'https://www.tiktok.com/@check_in.ramkhamhaeng'},{p:'Instagram',h:'@check_in.ramkhamheang',f:'450',u:'https://www.instagram.com/check_in.ramkhamheang'},{p:'Lemon8',h:'เช็กอิน รามคำแหง',f:'144',u:'https://s.lemon8-app.com/s/GgNkfQUwRy'}]}]};
+
+/* ===== คำบนหน้าเว็บ (แก้ได้ในแอป หน้า "ฉัน") ===== */
+const TXT={home:'Home',works:'Works',channels:'Channels',contact:'Contact',label:'Comp card',total:'ยอดฟอลรวม',tagline:'ลงงานได้ทุกช่องทางค่ะ',highlight:'Highlight',cta:'สนใจร่วมงาน ทักไลน์ได้เลยค่ะ',worksHint:'กดที่รูปเพื่อดูคลิปได้เลยค่ะ',chCta:'สนใจลงช่องนี้ ทักไลน์ได้เลยค่ะ',contactLabel:'ติดต่องาน',lineBtn:'แอดไลน์',copy:'คัดลอกเบอร์ไลน์',tags:'รับรีวิว',rate:'Rate card',views:'views',qr:'หรือสแกน QR เพื่อแอดไลน์ค่ะ'};
+const FONTS={Kanit:'Kanit:wght@400;500;600;700;800',Prompt:'Prompt:wght@400;500;600;700;800',Mitr:'Mitr:wght@400;500;600;700',Anuphan:'Anuphan:wght@400;500;600;700','IBM Plex Sans Thai':'IBM+Plex+Sans+Thai:wght@400;500;600;700','Noto Sans Thai Looped':'Noto+Sans+Thai+Looped:wght@400;500;600;700;800',Mali:'Mali:wght@400;500;600;700',Sriracha:'Sriracha',Fraunces:'Fraunces:opsz,wght,SOFT@9..144,700,100;9..144,900,100',Poppins:'Poppins:wght@500;600;700;800'};
+let T=k=>TXT[k];
+function applyText(d){const t=d.text||{};T=k=>(t[k]&&String(t[k]).trim())||TXT[k];
+  const th=FONTS[d.fontTh]?d.fontTh:'Kanit',en=FONTS[d.fontEn]?d.fontEn:th;
+  const fams=[...new Set([th,en])].map(f=>'family='+FONTS[f]).join('&');$('gfont').href='https://fonts.googleapis.com/css2?'+fams+'&display=swap';
+  const r=document.documentElement.style;r.setProperty('--th',`'${th}'`);r.setProperty('--en',`'${en}'`);r.setProperty('--num',`'${en==='Fraunces'?th:en}'`);r.setProperty('--soft',en==='Fraunces'?'"SOFT" 100':'normal');
+  document.querySelector('[data-t=home]').textContent=T('home');document.querySelector('[data-t=works]').textContent=T('works');
+  document.querySelector('[data-t=channels]').textContent=T('channels');document.querySelector('[data-t=contact] span').textContent=T('contact');
+}
+/* ===== ตัวช่วย ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const m=String(v||'').replace(/,/g,'').trim().match(/^([\d.]+)\s*([kKmM]?)/);if(!m)return 0;return +m[1]*(/k/i.test(m[2])?1e3:/m/i.test(m[2])?1e6:1)};
+const kf=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(n));
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const col=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#c4b5f6';
+const baht=v=>Math.round(num(v)).toLocaleString('th-TH');
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+
+let D=null,gSel='all',gN=12;
+const chTotal=c=>c.platforms.reduce((a,p)=>a+num(p.f),0);
+const works=()=>(D.works||[]).filter(w=>safe(w.url)||safe(w.img));
+const chColor=name=>col((D.channels.find(c=>c.name===name)||{}).color);
+
+function card(w){const u=safe(w.url),t=u?'a':'div',img=safe(w.img);
+  return `<${t} class="wk"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''} style="--c:${chColor(w.channel)}">
+  ${img?`<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(w.title||w.platform)}</span>`}
+  <span class="pf">${esc(w.platform||'')}</span>
+  <span class="ov">${w.views&&num(w.views)?`<span class="vw">${kf(num(w.views))} ${esc(T('views'))}</span>`:''}${img?`<b>${esc(w.title||'')}</b>`:''}</span></${t}>`}
+const bar=(title,back)=>`<header class="bar">${back?`<a class="back" href="${back}">ย้อนกลับ</a>`:''}<h1 class="f">${title}</h1><span class="who">${esc(D.name)}</span></header>`;
+
+const ctaLink=t=>{const u=safe(D.lineUrl);return u?`<a class="cta" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<a class="cta" href="#contact">${esc(t)}</a>`};
+/* ===== หน้าแรก ===== */
+function home(){
+  const all=D.channels.flatMap(c=>c.platforms),tot=all.reduce((a,p)=>a+num(p.f),0),plats=[...new Set(all.map(p=>p.p))],W=works();
+  const feat=[...W.filter(w=>w.featured),...W.filter(w=>!w.featured)].slice(0,6);
+  return `<section class="hero"><div class="blob"></div>
+    <div class="hrow"><div class="arch">${/^data:image\//.test(D.photo||'')||safe(D.photo)?`<img src="${esc(D.photo)}" alt="">`:`<b>${esc((D.name||'?').trim().charAt(0))}</b>`}</div><div><small>${esc(T('label'))}</small><h1 class="f">${esc(D.name||'คอมการ์ด')}</h1></div></div>
+    ${D.intro?`<p class="intro">${esc(D.intro)}</p>`:''}
+    <div class="tot"><div class="j">${kf(tot)}</div><span>${esc(T('total'))}<br>${D.channels.length} ช่อง</span></div>
+    <div class="stk wv">${esc(T('tagline'))}</div></section>
+  <div class="stripes"></div>
+  <div class="pad">
+    <div class="qs"><a href="#channels"><b>${D.channels.length}</b><small>ช่อง</small></a><a href="#channels"><b>${plats.length}</b><small>แพลตฟอร์ม</small></a><a href="#works"><b>${W.length}</b><small>ผลงาน</small></a></div>
+    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="strip">${feat.map(card).join('')}</div>`:''}
+    ${ctaLink(T('cta'))}
+  </div>`;
+}
+
+/* ===== หน้าผลงาน ===== */
+function worksPage(){
+  const W=works(),chs=[...new Set(W.map(w=>w.channel).filter(Boolean))],L=W.filter(w=>gSel==='all'||w.channel===gSel);
+  return bar(esc(T('works')))+`<div class="pad">
+    ${chs.length>1?`<div class="gf" id="gf">${['all',...chs].map(c=>`<button type="button" data-g="${esc(c)}" aria-pressed="${gSel===c}">${c==='all'?'ทั้งหมด':esc(c)}</button>`).join('')}</div>`:''}
+    <p class="lbl">${L.length} ผลงาน · ${esc(T('worksHint'))}</p>
+    ${L.length?`<div class="gg">${L.slice(0,gN).map(card).join('')}</div>`:'<div class="empty">กำลังอัปเดตผลงานค่ะ</div>'}
+    ${L.length>gN?`<button class="more" id="gMore" type="button">ดูผลงานเพิ่ม (${L.length-gN})</button>`:''}
+  </div>`;
+}
+
+/* ===== หน้าช่อง ===== */
+function channels(){
+  return bar(esc(T('channels')))+`<div class="pad"><div class="chl">${D.channels.map((c,i)=>`<a class="chc" href="#ch-${i}" style="--c:${col(c.color)}">
+    <div class="hd"><div><small>${esc(c.category||'ยอดฟอลรวม')}</small><h2>${esc(c.name)}</h2></div><div class="j">${kf(chTotal(c))}</div></div>
+    <div class="mini">${[...c.platforms].sort((a,b)=>num(b.f)-num(a.f)).map(p=>`<span>${esc(p.p)} <b>${kf(num(p.f))}</b></span>`).join('')}</div>
+    <div class="go"><span>${works().filter(w=>w.channel===c.name).length} ผลงาน</span><span>ดูรายละเอียด</span></div></a>`).join('')}</div></div>`;
+}
+function channel(i){
+  const c=D.channels[i];if(!c)return channels();
+  const W=works().filter(w=>w.channel===c.name);
+  return bar(esc(c.name),'#channels')+`<div class="pad">
+    <div class="box"><div class="chc" style="--c:${col(c.color)};border:0;border-radius:0"><div class="hd"><div><small>${esc(c.category||'ยอดฟอลรวม')}</small><h2>${kf(chTotal(c))}</h2></div></div></div>
+    ${[...c.platforms].sort((a,b)=>num(b.f)-num(a.f)).map(p=>{const u=safe(p.u),t=u?'a':'div';
+      return `<${t} class="pl"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><span><span class="n">${esc(p.p)}</span><span class="h">${esc(p.h)}${p.r&&num(p.r)?` · <span class="rate">${baht(p.r)}฿</span>`:''}</span></span><span class="r"><span class="j">${kf(num(p.f))}</span>${u?'<span class="lk">ดูช่อง</span>':''}</span></${t}>`}).join('')}</div>
+    ${W.length?`<div class="sh"><h2 class="f">${esc(T('works'))}</h2></div><div class="gg">${W.map(card).join('')}</div>`:''}
+    ${ctaLink(T('chCta'))}</div>`;
+}
+
+/* ===== หน้าติดต่อ ===== */
+function contact(){
+  const lu=safe(D.lineUrl),rates=D.channels.flatMap(c=>c.platforms.filter(p=>p.r&&num(p.r)).map(p=>({c:c.name,...p})));
+  const d=D.updated?new Date(D.updated+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'';
+  return bar(esc(T('contact')))+`<div class="pad">
+    ${lu||D.lineId?`<div class="ln"><small>${esc(T('contactLabel'))}</small><span class="j">${D.lineId?'Line: '+esc(D.lineId):'LINE Official'}</span>${lu?`<a class="b" href="${esc(lu)}" target="_blank" rel="noopener">${esc(T('lineBtn'))}</a>`:''}</div>
+    ${D.lineId?`<button class="cp" id="cp" type="button">${esc(T('copy'))}</button>`:''}`:''}
+    ${safe(D.lineQr)?`<div class="qr"><img src="${esc(D.lineQr)}" alt="QR Code แอดไลน์" loading="lazy"><small>${esc(T('qr'))}</small></div>`:''}
+    ${D.tags&&D.tags.length?`<div class="sh"><h2>${esc(T('tags'))}</h2></div><div class="tags">${D.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    ${D.device?`<div class="dev">ใช้ <b>${esc(D.device)}</b> ในการถ่าย</div>`:''}
+    ${rates.length?`<div class="sh"><h2 class="f">${esc(T('rate'))}</h2></div><div class="box">${rates.map(r=>`<div class="rt"><span>${esc(r.p)} · ${esc(r.c)}</span><b>${baht(r.r)}฿</b></div>`).join('')}</div>`:''}
+    ${d?`<p class="upd">อัปเดตยอดฟอลล่าสุด ${d}</p>`:''}
+  </div>`;
+}
+
+/* ===== เปลี่ยนหน้า ===== */
+function route(){
+  if(!D)return;
+  const h=(location.hash||'#home').slice(1),m=h.match(/^ch-(\d+)$/);
+  const page=m?'channels':(['home','works','channels','contact'].includes(h)?h:'home');
+  $('app').innerHTML=`<div class="page">${m?channel(+m[1]):page==='home'?home():page==='works'?worksPage():page==='channels'?channels():contact()}</div>`;
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(D.name||'คอมการ์ด')+' · '+T(page==='home'?'label':page);
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-g]');if(g){gSel=g.dataset.g;gN=12;route();return}
+  if(e.target.closest('#gMore')){gN+=12;const y=scrollY;route();scrollTo(0,y);return}
+  if(e.target.closest('#cp')){try{await navigator.clipboard.writeText(D.lineId);toast('คัดลอกแล้วค่ะ')}catch(er){toast('LINE: '+D.lineId)}}
+});
+addEventListener('hashchange',route);
+
+/* ===== โหลดข้อมูล ===== */
+function start(d){D=Object.assign({channels:[],works:[],tags:[]},d);applyText(D);route()}
+let pre=null;try{pre=JSON.parse($('cd').textContent)}catch(e){}
+if(pre&&pre.channels)start(pre);
+else if(DATA_URL){
+  try{const c=JSON.parse(localStorage.getItem('cc_cache'));if(c&&c.channels)start(c)}catch(e){}
+  fetch(DATA_URL).then(r=>r.json()).then(d=>{try{localStorage.setItem('cc_cache',JSON.stringify(d))}catch(e){}start(d)}).catch(()=>{if(!D)start(SAMPLE)});
+}else start(SAMPLE);
+}
+</script>
+</body>
+</html>
