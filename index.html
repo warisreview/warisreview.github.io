@@ -175,7 +175,7 @@ const SAMPLE={name:'วริศ review',photo:'',intro:'สวัสดีค�
  {name:'เช็กอิน รามคำแหง',color:'#c4b5f6',platforms:[{p:'Facebook',h:'เช็กอิน รามคำแหง',f:'8.4k',u:'https://www.facebook.com/share/1J3zpt2VqE/'},{p:'TikTok',h:'@check_in.ramkhamhaeng',f:'7.2k',u:'https://www.tiktok.com/@check_in.ramkhamhaeng'},{p:'Instagram',h:'@check_in.ramkhamheang',f:'450',u:'https://www.instagram.com/check_in.ramkhamheang'},{p:'Lemon8',h:'เช็กอิน รามคำแหง',f:'144',u:'https://s.lemon8-app.com/s/GgNkfQUwRy'}]}]};
 
 /* ===== คำบนหน้าเว็บ (แก้ได้ในแอป หน้า "ฉัน") ===== */
-const TXT={home:'Home',works:'Works',channels:'Channels',contact:'Contact',label:'Comp card',total:'ยอดฟอลรวม',tagline:'ลงงานได้ทุกช่องทางค่ะ',highlight:'Highlight',cta:'สนใจร่วมงาน ทักไลน์ได้เลยค่ะ',worksHint:'กดที่รูปเพื่อดูคลิปได้เลยค่ะ',chCta:'สนใจลงช่องนี้ ทักไลน์ได้เลยค่ะ',contactLabel:'ติดต่องาน',lineBtn:'แอดไลน์',copy:'คัดลอกเบอร์ไลน์',tags:'รับรีวิว',rate:'Rate card',views:'views',qr:'หรือสแกน QR เพื่อแอดไลน์ค่ะ'};
+const TXT={home:'Home',works:'Works',channels:'Channels',contact:'Contact',label:'Comp card',total:'ยอดฟอลรวม',tagline:'ลงงานได้ทุกช่องทางค่ะ',highlight:'Highlight',cta:'สนใจร่วมงาน ทักไลน์ได้เลยค่ะ',worksHint:'กดที่รูปเพื่อดูคลิปได้เลยค่ะ',chCta:'สนใจลงช่องนี้ ทักไลน์ได้เลยค่ะ',contactLabel:'ติดต่องาน',lineBtn:'แอดไลน์',copy:'คัดลอกเบอร์ไลน์',tags:'รับรีวิว',rate:'Rate card',views:'views',qr:'หรือสแกน QR เพื่อแอดไลน์ค่ะ',unitCh:'ช่อง',unitPlat:'แพลตฟอร์ม',unitWorks:'ผลงาน',seeAll:'ดูทั้งหมด',all:'ทั้งหมด',back:'ย้อนกลับ',detail:'ดูรายละเอียด',openCh:'ดูช่อง',moreWorks:'ดูผลงานเพิ่ม',empty:'กำลังอัปเดตผลงานค่ะ',updated:'อัปเดตยอดฟอลล่าสุด',devicePre:'ใช้',devicePost:'ในการถ่าย',copied:'คัดลอกแล้วค่ะ',lineTitle:'LINE Official'};
 const FONTS={Kanit:'Kanit:wght@400;500;600;700;800',Prompt:'Prompt:wght@400;500;600;700;800',Mitr:'Mitr:wght@400;500;600;700',Anuphan:'Anuphan:wght@400;500;600;700','IBM Plex Sans Thai':'IBM+Plex+Sans+Thai:wght@400;500;600;700','Noto Sans Thai Looped':'Noto+Sans+Thai+Looped:wght@400;500;600;700;800',Mali:'Mali:wght@400;500;600;700',Sriracha:'Sriracha',Fraunces:'Fraunces:opsz,wght,SOFT@9..144,700,100;9..144,900,100',Poppins:'Poppins:wght@500;600;700;800'};
 let T=k=>TXT[k];
 function applyText(d){const t=d.text||{};T=k=>(t[k]&&String(t[k]).trim())||TXT[k];
@@ -206,7 +206,7 @@ function card(w){const u=safe(w.url),t=u?'a':'div',img=safe(w.img),tk=tkId(u);
   ${img?`<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(w.title||w.platform)}</span>`}
   <span class="pf">${esc(w.platform||'')}</span>
   <span class="ov">${w.views&&num(w.views)?`<span class="vw">${kf(num(w.views))} ${esc(T('views'))}</span>`:''}${img?`<b>${esc(w.title||'')}</b>`:''}</span></${t}>`}
-const bar=(title,back)=>`<header class="bar">${back?`<a class="back" href="${back}">ย้อนกลับ</a>`:''}<h1 class="f">${title}</h1><span class="who">${esc(D.name)}</span></header>`;
+const bar=(title,back)=>`<header class="bar">${back?`<a class="back" href="${back}">${esc(T('back'))}</a>`:''}<h1 class="f">${title}</h1><span class="who">${esc(D.name)}</span></header>`;
 
 const ctaLink=t=>{const u=safe(D.lineUrl);return u?`<a class="cta" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<a class="cta" href="#contact">${esc(t)}</a>`};
 /* ===== หน้าแรก ===== */
@@ -216,12 +216,12 @@ function home(){
   return `<section class="hero"><div class="blob"></div>
     <div class="hrow"><div class="arch">${/^data:image\//.test(D.photo||'')||safe(D.photo)?`<img src="${esc(D.photo)}" alt="">`:`<b>${esc((D.name||'?').trim().charAt(0))}</b>`}</div><div><small>${esc(T('label'))}</small><h1 class="f">${esc(D.name||'คอมการ์ด')}</h1></div></div>
     ${D.intro?`<p class="intro">${esc(D.intro)}</p>`:''}
-    <div class="tot"><div class="j">${kf(tot)}</div><span>${esc(T('total'))}<br>${D.channels.length} ช่อง</span></div>
+    <div class="tot"><div class="j">${kf(tot)}</div><span>${esc(T('total'))}<br>${D.channels.length} ${esc(T('unitCh'))}</span></div>
     <div class="stk wv">${esc(T('tagline'))}</div></section>
   <div class="stripes"></div>
   <div class="pad">
-    <div class="qs"><a href="#channels"><b>${D.channels.length}</b><small>ช่อง</small></a><a href="#channels"><b>${plats.length}</b><small>แพลตฟอร์ม</small></a><a href="#works"><b>${W.length}</b><small>ผลงาน</small></a></div>
-    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="gg hl">${feat.slice(0,4).map(card).join('')}</div>`:''}
+    <div class="qs"><a href="#channels"><b>${D.channels.length}</b><small>${esc(T('unitCh'))}</small></a><a href="#channels"><b>${plats.length}</b><small>${esc(T('unitPlat'))}</small></a><a href="#works"><b>${W.length}</b><small>${esc(T('unitWorks'))}</small></a></div>
+    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">${esc(T('seeAll'))}</a></div><div class="gg hl">${feat.slice(0,4).map(card).join('')}</div>`:''}
     ${ctaLink(T('cta'))}
   </div>`;
 }
@@ -230,10 +230,10 @@ function home(){
 function worksPage(){
   const W=works(),chs=[...new Set(W.map(w=>w.channel).filter(Boolean))],L=W.filter(w=>gSel==='all'||w.channel===gSel);
   return bar(esc(T('works')))+`<div class="pad">
-    ${chs.length>1?`<div class="gf" id="gf">${['all',...chs].map(c=>`<button type="button" data-g="${esc(c)}" aria-pressed="${gSel===c}">${c==='all'?'ทั้งหมด':esc(c)}</button>`).join('')}</div>`:''}
-    <p class="lbl">${L.length} ผลงาน · ${esc(T('worksHint'))}</p>
-    ${L.length?`<div class="gg">${L.slice(0,gN).map(card).join('')}</div>`:'<div class="empty">กำลังอัปเดตผลงานค่ะ</div>'}
-    ${L.length>gN?`<button class="more" id="gMore" type="button">ดูผลงานเพิ่ม (${L.length-gN})</button>`:''}
+    ${chs.length>1?`<div class="gf" id="gf">${['all',...chs].map(c=>`<button type="button" data-g="${esc(c)}" aria-pressed="${gSel===c}">${c==='all'?esc(T('all')):esc(c)}</button>`).join('')}</div>`:''}
+    <p class="lbl">${L.length} ${esc(T('unitWorks'))} · ${esc(T('worksHint'))}</p>
+    ${L.length?`<div class="gg">${L.slice(0,gN).map(card).join('')}</div>`:`<div class="empty">${esc(T('empty'))}</div>`}
+    ${L.length>gN?`<button class="more" id="gMore" type="button">${esc(T('moreWorks'))} (${L.length-gN})</button>`:''}
   </div>`;
 }
 
@@ -242,7 +242,7 @@ function channels(){
   return bar(esc(T('channels')))+`<div class="pad"><div class="chl">${D.channels.map((c,i)=>`<a class="chc" href="#ch-${i}" style="--c:${col(c.color)}">
     <div class="hd"><div><small>${esc(c.category||'ยอดฟอลรวม')}</small><h2>${esc(c.name)}</h2></div><div class="j">${kf(chTotal(c))}</div></div>
     <div class="mini">${[...c.platforms].sort((a,b)=>num(b.f)-num(a.f)).map(p=>`<span>${esc(p.p)} <b>${kf(num(p.f))}</b></span>`).join('')}</div>
-    <div class="go"><span>${works().filter(w=>w.channel===c.name).length} ผลงาน</span><span>ดูรายละเอียด</span></div></a>`).join('')}</div></div>`;
+    <div class="go"><span>${works().filter(w=>w.channel===c.name).length} ${esc(T('unitWorks'))}</span><span>${esc(T('detail'))}</span></div></a>`).join('')}</div></div>`;
 }
 function channel(i){
   const c=D.channels[i];if(!c)return channels();
@@ -250,7 +250,7 @@ function channel(i){
   return bar(esc(c.name),'#channels')+`<div class="pad">
     <div class="box"><div class="chc" style="--c:${col(c.color)};border:0;border-radius:0"><div class="hd"><div><small>${esc(c.category||'ยอดฟอลรวม')}</small><h2>${kf(chTotal(c))}</h2></div></div></div>
     ${[...c.platforms].sort((a,b)=>num(b.f)-num(a.f)).map(p=>{const u=safe(p.u),t=u?'a':'div';
-      return `<${t} class="pl"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><span><span class="n">${esc(p.p)}</span><span class="h">${esc(p.h)}${p.r&&num(p.r)?` · <span class="rate">${baht(p.r)}฿</span>`:''}</span></span><span class="r"><span class="j">${kf(num(p.f))}</span>${u?'<span class="lk">ดูช่อง</span>':''}</span></${t}>`}).join('')}</div>
+      return `<${t} class="pl"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''}><span><span class="n">${esc(p.p)}</span><span class="h">${esc(p.h)}${p.r&&num(p.r)?` · <span class="rate">${baht(p.r)}฿</span>`:''}</span></span><span class="r"><span class="j">${kf(num(p.f))}</span>${u?`<span class="lk">${esc(T('openCh'))}</span>`:''}</span></${t}>`}).join('')}</div>
     ${W.length?`<div class="sh"><h2 class="f">${esc(T('works'))}</h2></div><div class="gg">${W.map(card).join('')}</div>`:''}
     ${ctaLink(T('chCta'))}</div>`;
 }
@@ -260,13 +260,13 @@ function contact(){
   const lu=safe(D.lineUrl),rates=D.channels.flatMap(c=>c.platforms.filter(p=>p.r&&num(p.r)).map(p=>({c:c.name,...p})));
   const d=D.updated?new Date(D.updated+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'';
   return bar(esc(T('contact')))+`<div class="pad">
-    ${lu||D.lineId?`<div class="ln"><small>${esc(T('contactLabel'))}</small><span class="j">${D.lineId?'Line: '+esc(D.lineId):'LINE Official'}</span>${lu?`<a class="b" href="${esc(lu)}" target="_blank" rel="noopener">${esc(T('lineBtn'))}</a>`:''}</div>
+    ${lu||D.lineId?`<div class="ln"><small>${esc(T('contactLabel'))}</small><span class="j">${D.lineId?'Line: '+esc(D.lineId):esc(T('lineTitle'))}</span>${lu?`<a class="b" href="${esc(lu)}" target="_blank" rel="noopener">${esc(T('lineBtn'))}</a>`:''}</div>
     ${D.lineId?`<button class="cp" id="cp" type="button">${esc(T('copy'))}</button>`:''}`:''}
     ${safe(D.lineQr)?`<div class="qr"><img src="${esc(D.lineQr)}" alt="QR Code แอดไลน์" loading="lazy"><small>${esc(T('qr'))}</small></div>`:''}
     ${D.tags&&D.tags.length?`<div class="sh"><h2>${esc(T('tags'))}</h2></div><div class="tags">${D.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
-    ${D.device?`<div class="dev">ใช้ <b>${esc(D.device)}</b> ในการถ่าย</div>`:''}
+    ${D.device?`<div class="dev">${esc(T('devicePre'))} <b>${esc(D.device)}</b> ${esc(T('devicePost'))}</div>`:''}
     ${rates.length?`<div class="sh"><h2 class="f">${esc(T('rate'))}</h2></div><div class="box">${rates.map(r=>`<div class="rt"><span>${esc(r.p)} · ${esc(r.c)}</span><b>${baht(r.r)}฿</b></div>`).join('')}</div>`:''}
-    ${d?`<p class="upd">อัปเดตยอดฟอลล่าสุด ${d}</p>`:''}
+    ${d?`<p class="upd">${esc(T('updated'))} ${d}</p>`:''}
   </div>`;
 }
 
@@ -284,7 +284,7 @@ function route(){
 document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-g]');if(g){gSel=g.dataset.g;gN=12;route();return}
   if(e.target.closest('#gMore')){gN+=12;const y=scrollY;route();scrollTo(0,y);return}
-  if(e.target.closest('#cp')){try{await navigator.clipboard.writeText(D.lineId);toast('คัดลอกแล้วค่ะ')}catch(er){toast('LINE: '+D.lineId)}}
+  if(e.target.closest('#cp')){try{await navigator.clipboard.writeText(D.lineId);toast(T('copied'))}catch(er){toast('LINE: '+D.lineId)}}
 });
 addEventListener('hashchange',route);
 
