@@ -105,6 +105,10 @@ h1,h2{margin:0;line-height:1.1}
 @media(min-width:480px){.gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wk{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c,var(--lav));border:2px solid var(--ink)}
 .wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk .vid{position:absolute;inset:0;background:#000}
+.wk .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.wk .live{position:absolute;right:7px;top:7px;z-index:2;background:var(--ink);color:var(--lime);border-radius:999px;font-size:10px;font-weight:700;padding:0 7px}
+.wk .pf,.wk .ov{z-index:2}
 .wk .ph{position:absolute;inset:0;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
 .wk .pf{position:absolute;left:7px;top:7px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px;font-size:10px;font-weight:700;padding:0 7px}
 .wk .ov{position:absolute;left:0;right:0;bottom:0;padding:30px 9px 9px;background:linear-gradient(transparent,rgba(20,10,5,.82));color:#fff}
@@ -196,8 +200,9 @@ const chTotal=c=>c.platforms.reduce((a,p)=>a+num(p.f),0);
 const works=()=>(D.works||[]).filter(w=>safe(w.url)||safe(w.img));
 const chColor=name=>col((D.channels.find(c=>c.name===name)||{}).color);
 
-function card(w){const u=safe(w.url),t=u?'a':'div',img=safe(w.img);
-  return `<${t} class="wk"${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''} style="--c:${chColor(w.channel)}">
+const tkId=u=>{const m=String(u||'').match(/tiktok\.com\/.*\/video\/(\d+)/);return m?m[1]:''};
+function card(w){const u=safe(w.url),t=u?'a':'div',img=safe(w.img),tk=tkId(u);
+  return `<${t} class="wk"${tk?` data-tk="${tk}"`:''}${u?` href="${esc(u)}" target="_blank" rel="noopener"`:''} style="--c:${chColor(w.channel)}">
   ${img?`<img src="${esc(img)}" alt="${esc(w.title)}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(w.title||w.platform)}</span>`}
   <span class="pf">${esc(w.platform||'')}</span>
   <span class="ov">${w.views&&num(w.views)?`<span class="vw">${kf(num(w.views))} ${esc(T('views'))}</span>`:''}${img?`<b>${esc(w.title||'')}</b>`:''}</span></${t}>`}
@@ -216,7 +221,7 @@ function home(){
   <div class="stripes"></div>
   <div class="pad">
     <div class="qs"><a href="#channels"><b>${D.channels.length}</b><small>ช่อง</small></a><a href="#channels"><b>${plats.length}</b><small>แพลตฟอร์ม</small></a><a href="#works"><b>${W.length}</b><small>ผลงาน</small></a></div>
-    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="strip">${feat.map(card).join('')}</div>`:''}
+    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="gg">${feat.slice(0,4).map(card).join('')}</div>`:''}
     ${ctaLink(T('cta'))}
   </div>`;
 }
@@ -274,6 +279,7 @@ function route(){
   document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.title=(D.name||'คอมการ์ด')+' · '+T(page==='home'?'label':page);
   window.scrollTo(0,0);
+  watchClips();
 }
 document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-g]');if(g){gSel=g.dataset.g;gN=12;route();return}
@@ -281,6 +287,23 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#cp')){try{await navigator.clipboard.writeText(D.lineId);toast('คัดลอกแล้วค่ะ')}catch(er){toast('LINE: '+D.lineId)}}
 });
 addEventListener('hashchange',route);
+
+/* ===== คลิป TikTok เล่นเองเมื่อเลื่อนมาเจอ (ปิดเสียง วนซ้ำ) ===== */
+const TK_PARAMS='autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0';
+let io=null;
+function watchClips(){
+  if(io)io.disconnect();
+  if(!('IntersectionObserver' in window))return;
+  io=new IntersectionObserver(es=>es.forEach(en=>{
+    const el=en.target,box=el.querySelector('.vid');
+    if(en.isIntersecting&&en.intersectionRatio>=.5){
+      if(!box){const v=document.createElement('span');v.className='vid';
+        v.innerHTML=`<iframe src="https://www.tiktok.com/player/v1/${el.dataset.tk}?${TK_PARAMS}" allow="autoplay; encrypted-media" loading="lazy" title="คลิปผลงาน"></iframe>`;
+        el.insertBefore(v,el.querySelector('.pf'));}
+    }else if(box){box.remove()}
+  }),{threshold:[0,.5]});
+  document.querySelectorAll('[data-tk]').forEach(el=>io.observe(el));
+}
 
 /* ===== โหลดข้อมูล ===== */
 function start(d){D=Object.assign({channels:[],works:[],tags:[]},d);applyText(D);route()}
