@@ -102,7 +102,7 @@ h1,h2{margin:0;line-height:1.1}
 .gf button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:13px;background:var(--paper);white-space:nowrap}
 .gf button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
 .gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:480px){.gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .wk{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--c,var(--lav));border:2px solid var(--ink)}
 .wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .wk .vid{position:absolute;inset:0;background:#000}
@@ -221,7 +221,7 @@ function home(){
   <div class="stripes"></div>
   <div class="pad">
     <div class="qs"><a href="#channels"><b>${D.channels.length}</b><small>ช่อง</small></a><a href="#channels"><b>${plats.length}</b><small>แพลตฟอร์ม</small></a><a href="#works"><b>${W.length}</b><small>ผลงาน</small></a></div>
-    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="gg">${feat.slice(0,4).map(card).join('')}</div>`:''}
+    ${feat.length?`<div class="sh"><h2 class="f">${esc(T('highlight'))}</h2><a href="#works">ดูทั้งหมด</a></div><div class="gg hl">${feat.slice(0,4).map(card).join('')}</div>`:''}
     ${ctaLink(T('cta'))}
   </div>`;
 }
